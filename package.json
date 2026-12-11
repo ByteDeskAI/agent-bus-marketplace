@@ -1,0 +1,44 @@
+{
+  "name": "agent-bus-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Workers + D1 + R2 + Workflows extension marketplace, signed index publisher, contributor portal, and automated security scanner for Agent Bus (agent-bus.helms.ai/marketplace).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "vite",
+    "dev:worker": "wrangler dev",
+    "build:web": "vite build",
+    "build:check": "tsc -p tsconfig.worker.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "build": "npm run build:web && npm run build:check",
+    "typecheck": "npm run build:check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate:local": "wrangler d1 migrations apply agent-bus-marketplace-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply agent-bus-marketplace-db --remote",
+    "cf-typegen": "wrangler types worker/src/worker-configuration.d.ts",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@ryanhelms/tokens": "^0.14.0",
+    "@ryanhelms/ui": "^0.16.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260401.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.45.0"
+  }
+}

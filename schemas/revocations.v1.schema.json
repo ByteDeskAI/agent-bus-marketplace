@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-bus.helms.ai/marketplace/schemas/revocations.v1.schema.json",
+  "title": "Agent Bus Marketplace Signed Revocations v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "sequence",
+    "key_id",
+    "revoked_releases",
+    "suspended_repos"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "key_id": { "type": "string", "minLength": 1 },
+    "revoked_releases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slug", "version", "sha256", "severity", "action", "reason", "revoked_at"],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string" },
+          "version": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "severity": { "enum": ["critical", "high", "yanked"] },
+          "action": { "enum": ["quarantine", "warn"] },
+          "reason": { "type": "string", "minLength": 1 },
+          "revoked_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "suspended_repos": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" }
+    }
+  }
+}

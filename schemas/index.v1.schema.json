@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-bus.helms.ai/marketplace/schemas/index.v1.schema.json",
+  "title": "Agent Bus Marketplace Signed Index v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "sequence",
+    "key_id",
+    "index_url",
+    "revocations_url",
+    "categories",
+    "extensions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "key_id": { "type": "string", "minLength": 1 },
+    "index_url": { "type": "string", "format": "uri" },
+    "revocations_url": { "type": "string", "format": "uri" },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "label": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "display_name",
+          "summary",
+          "category",
+          "tags",
+          "trust_tier",
+          "featured",
+          "author",
+          "repository",
+          "homepage",
+          "license",
+          "default_mode",
+          "runtime",
+          "capabilities",
+          "latest_version",
+          "installs_30d",
+          "installs_total",
+          "marketplace_url",
+          "versions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,31}$" },
+          "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,31}$" },
+          "display_name": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string" },
+          "category": { "type": "string", "minLength": 1 },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "trust_tier": { "enum": ["official", "verified", "community"] },
+          "featured": { "type": "boolean" },
+          "author": {
+            "type": "object",
+            "required": ["handle", "display_name", "avatar_url", "profile_url"],
+            "additionalProperties": false,
+            "properties": {
+              "handle": { "type": "string" },
+              "display_name": { "type": "string" },
+              "avatar_url": { "type": "string" },
+              "profile_url": { "type": "string" }
+            }
+          },
+          "repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+          "homepage": { "type": "string" },
+          "license": { "type": "string" },
+          "default_mode": { "enum": ["replicate", "bridge", "tap"] },
+          "runtime": {
+            "type": "object",
+            "required": ["kind", "ipc"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["subprocess", "wasm", "oci"] },
+              "command": { "type": "string" },
+              "min_version": { "type": "string" },
+              "ipc": { "enum": ["stdio", "uds"] }
+            }
+          },
+          "capabilities": {
+            "type": "object",
+            "required": ["replicate", "ingest", "rooms", "tap", "ui_enhance"],
+            "additionalProperties": false,
+            "properties": {
+              "replicate": { "type": "boolean" },
+              "ingest": { "type": "boolean" },
+              "rooms": { "type": "boolean" },
+              "tap": { "type": "boolean" },
+              "ui_enhance": { "type": "boolean" }
+            }
+          },
+          "latest_version": { "type": "string", "minLength": 1 },
+          "installs_30d": { "type": "integer", "minimum": 0 },
+          "installs_total": { "type": "integer", "minimum": 0 },
+          "marketplace_url": { "type": "string", "format": "uri" },
+          "versions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "version",
+                "release_tag",
+                "published_at",
+                "artifact_url",
+                "fallback_url",
+                "manifest_url",
+                "sha256",
+                "entrypoint_sha256",
+                "size_bytes",
+                "capabilities_hash",
+                "security_status",
+                "security_report_url"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "version": { "type": "string", "minLength": 1 },
+                "release_tag": { "type": "string", "minLength": 1 },
+                "published_at": { "type": "string", "format": "date-time" },
+                "artifact_url": { "type": "string", "format": "uri" },
+                "fallback_url": { "type": "string", "format": "uri" },
+                "manifest_url": { "type": "string", "format": "uri" },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "entrypoint_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "size_bytes": { "type": "integer", "minimum": 1 },
+                "capabilities_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "security_status": { "enum": ["pending", "running", "passed", "failed"] },
+                "security_report_url": { "type": "string", "format": "uri" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

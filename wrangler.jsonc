@@ -1,0 +1,70 @@
+{
+  // Cloudflare Workers + Static Assets + D1 + R2 + Workflows + Analytics Engine
+  // Keep account_id out of public repos: CI injects CLOUDFLARE_ACCOUNT_ID via secrets.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "agent-bus-marketplace",
+  "main": "worker/src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    {
+      "pattern": "agent-bus.helms.ai/marketplace*",
+      "zone_name": "helms.ai"
+    }
+  ],
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/marketplace/api/*",
+      "/marketplace/webhooks/*",
+      "/marketplace/index.json",
+      "/marketplace/index.json.sig",
+      "/marketplace/revocations.json",
+      "/marketplace/revocations.json.sig",
+      "/marketplace/artifacts/*"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "MARKETPLACE_PUBLIC_BASE_URL": "https://agent-bus.helms.ai/marketplace",
+    "MARKETPLACE_KEY_ID": "abm-ed25519-2026-91528cddc0b3",
+    "MARKETPLACE_PUBLIC_KEY_PEM": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7jYUrme2AN9u+OV8tI78l0m5c4SFkG03Vo3SyiyjeT4=\n-----END PUBLIC KEY-----",
+    "ADMIN_GITHUB_HANDLES": "ryanhelms",
+    "TURNSTILE_HOSTNAMES": "agent-bus.helms.ai",
+    "GITHUB_APP_SLUG": "agent-bus-marketplace"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agent-bus-marketplace-db",
+      "database_id": "7cbc4ab0-636e-49e9-8e48-dc4178d3af1a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "ARTIFACTS",
+      "bucket_name": "agent-bus-marketplace-artifacts"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "release-security-workflow",
+      "binding": "RELEASE_WORKFLOW",
+      "class_name": "ReleaseSecurityWorkflow"
+    }
+  ],
+  "analytics_engine_datasets": [
+    {
+      "binding": "TELEMETRY",
+      "dataset": "agent_bus_marketplace_events"
+    }
+  ]
+}
