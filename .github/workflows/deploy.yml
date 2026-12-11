@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      apply_d1_migrations:
+        description: 'Apply remote D1 migrations (requires D1:Edit permission on CLOUDFLARE_API_TOKEN)'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: deploy-agent-bus-marketplace
@@ -24,7 +30,8 @@ jobs:
         run: npm ci
       - name: Verify tests and build
         run: npm test && npm run build
-      - name: Apply D1 migrations
+      - name: Apply D1 migrations (explicit workflow_dispatch)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.apply_d1_migrations }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
