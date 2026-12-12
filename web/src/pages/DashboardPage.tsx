@@ -9,7 +9,7 @@ import {
   Switch,
   TextArea,
   TextField,
-} from '@ryanhelms/ui';
+} from '@helms-ai/ui';
 import {
   MARKETPLACE_CATEGORIES,
   type ContributorProfile,

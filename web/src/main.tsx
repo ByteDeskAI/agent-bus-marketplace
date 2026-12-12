@@ -1,7 +1,7 @@
-import '@ryanhelms/ui/css/fonts.css';
-import '@ryanhelms/tokens/index.css';
-import '@ryanhelms/ui/css/base/reset.css';
-import '@ryanhelms/ui/css/base/reduced-motion.css';
+import '@helms-ai/ui/css/fonts.css';
+import '@helms-ai/tokens/index.css';
+import '@helms-ai/ui/css/base/reset.css';
+import '@helms-ai/ui/css/base/reduced-motion.css';
 import './styles/marketplace.css';
 
 import { StrictMode } from 'react';

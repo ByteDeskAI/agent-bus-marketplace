@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Avatar, Button, SiteFooter, SiteHeader, type SiteNavLink } from '@ryanhelms/ui';
+import { Avatar, Button, SiteFooter, SiteHeader, type SiteNavLink } from '@helms-ai/ui';
 import type { ContributorProfile, MarketplaceMetaResponse } from '../../../shared/contracts';
 import { initialsFor } from '../atoms/MarketplaceBadges';
 import type { MarketplaceRoute } from '../router/useMarketplaceRoute';
@@ -72,7 +72,7 @@ export function MarketplaceShell({
         versionTitle={meta ? `Ed25519 Key ID: ${meta.key_id}` : 'Ed25519-signed extension index'}
         navLinks={navLinks}
         onNavigate={onNavigate}
-        repositoryUrl="https://github.com/ryanhelms/agent-bus-marketplace"
+        repositoryUrl="https://github.com/Helms-AI/agent-bus-marketplace"
         repositoryLabel="GitHub"
         extraActions={extraActions}
       />
@@ -91,7 +91,7 @@ export function MarketplaceShell({
           { label: 'index.json.sig', href: '/marketplace/index.json.sig', external: true },
           { label: 'revocations.json', href: '/marketplace/revocations.json', external: true },
           { label: 'Agent Bus Docs', href: 'https://agent-bus.helms.ai/docs', external: true },
-          { label: 'Marketplace Repo', href: 'https://github.com/ryanhelms/agent-bus-marketplace', external: true },
+          { label: 'Marketplace Repo', href: 'https://github.com/Helms-AI/agent-bus-marketplace', external: true },
         ]}
         onNavigate={onNavigate}
       />

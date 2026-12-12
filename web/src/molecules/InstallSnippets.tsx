@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, CommandBox, Surface } from '@ryanhelms/ui';
+import { Button, CommandBox, Surface } from '@helms-ai/ui';
 
 type InstallTab = 'cli' | 'mcp' | 'autoupdate' | 'ui';
 

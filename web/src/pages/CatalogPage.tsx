@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Badge, Button, EmptyState, Eyebrow, Surface, TextField } from '@ryanhelms/ui';
+import { Badge, Button, EmptyState, Eyebrow, Surface, TextField } from '@helms-ai/ui';
 import {
   MARKETPLACE_CATEGORIES,
   type IndexExtensionEntry,
