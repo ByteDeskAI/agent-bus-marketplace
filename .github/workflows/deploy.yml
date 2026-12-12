@@ -15,6 +15,10 @@ concurrency:
   group: deploy-agent-bus-marketplace
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -26,7 +30,7 @@ jobs:
           cache: npm
       - name: Install dependencies
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN || github.token }}
         run: npm ci
       - name: Verify tests and build
         run: npm test && npm run build

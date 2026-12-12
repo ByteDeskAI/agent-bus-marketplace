@@ -1,4 +1,4 @@
-import { Badge, Chip, Tag, type BadgeTone } from '@ryanhelms/ui';
+import { Badge, Chip, Tag, type BadgeTone } from '@helms-ai/ui';
 import type {
   ExtensionCapabilities,
   ExtensionRuntimeSummary,

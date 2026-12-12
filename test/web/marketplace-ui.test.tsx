@@ -116,6 +116,9 @@ describe('Marketplace Atomic Design UI', () => {
       expect(screen.getAllByText('Discord Bridge').length).toBeGreaterThan(0);
     });
     expect(screen.getByText('Messaging Bridges')).toBeInTheDocument();
+    const repository = 'https://github.com/Helms-AI/agent-bus-marketplace';
+    expect(screen.getByRole('link', { name: 'Marketplace Repo' })).toHaveAttribute('href', repository);
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', repository);
 
     fireEvent.click(screen.getAllByText('Discord Bridge')[0]!);
 

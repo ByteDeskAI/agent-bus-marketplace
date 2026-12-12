@@ -18,7 +18,7 @@ Published extension catalog, Ed25519-signed index publisher, Cloudflare R2 artif
 - **Cloudflare Workflows** (durable 9-step fail-closed release security scanner & auto-deploy pipeline)
 - **Cloudflare Analytics Engine** (privacy-preserving install & index telemetry)
 - **Cloudflare Turnstile** (fail-closed bot verification on contributor write endpoints)
-- **Atomic Design React 19 + Vite UI** powered by `@ryanhelms/tokens` and `@ryanhelms/ui`
+- **Atomic Design React 19 + Vite UI** powered by `@helms-ai/tokens` and `@helms-ai/ui`
 
 ## Local Development & Verification
 

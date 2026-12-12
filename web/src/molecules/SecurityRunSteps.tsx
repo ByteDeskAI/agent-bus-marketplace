@@ -1,4 +1,4 @@
-import { Badge, type BadgeTone } from '@ryanhelms/ui';
+import { Badge, type BadgeTone } from '@helms-ai/ui';
 import type { SecurityCheckStepResult } from '../../../shared/contracts';
 
 const STEP_TONE: Readonly<Record<SecurityCheckStepResult['status'], BadgeTone>> = {

@@ -1,4 +1,4 @@
-import { Avatar, Badge, Chip, Surface } from '@ryanhelms/ui';
+import { Avatar, Badge, Chip, Surface } from '@helms-ai/ui';
 import type { IndexExtensionEntry } from '../../../shared/contracts';
 import { RuntimeChip, TrustTierBadge, initialsFor } from '../atoms/MarketplaceBadges';
 

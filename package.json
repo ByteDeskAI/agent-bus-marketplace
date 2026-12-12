@@ -22,8 +22,8 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@ryanhelms/tokens": "^0.14.0",
-    "@ryanhelms/ui": "^0.16.0",
+    "@helms-ai/tokens": "^0.15.2",
+    "@helms-ai/ui": "^0.19.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

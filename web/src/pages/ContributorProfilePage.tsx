@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Avatar, Badge, Breadcrumbs, Button, EmptyState, Eyebrow, Surface } from '@ryanhelms/ui';
+import { Avatar, Badge, Breadcrumbs, Button, EmptyState, Eyebrow, Surface } from '@helms-ai/ui';
 import type { ContributorProfile, IndexExtensionEntry } from '../../../shared/contracts';
 import { marketplaceApi } from '../api/client';
 import { initialsFor } from '../atoms/MarketplaceBadges';

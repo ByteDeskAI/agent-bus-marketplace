@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Badge, Button, EmptyState, Eyebrow, NoticeBar, Surface, TextField } from '@ryanhelms/ui';
+import { Badge, Button, EmptyState, Eyebrow, NoticeBar, Surface, TextField } from '@helms-ai/ui';
 import type {
   ContributorProfile,
   RevocationAction,
