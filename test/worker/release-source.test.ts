@@ -39,7 +39,7 @@ describe('GitHub Releases SPI provider', () => {
     expect(github.downloadAsset).toHaveBeenNthCalledWith(2, asset, 5, 'fixture-token');
   });
 
-  it('reads a legacy release without an upstream digest, using the public download URL', async () => {
+  it('reads a legacy release without an upstream digest, using the public asset ID', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>()
       .mockResolvedValueOnce(Response.json({ ...release, assets: [{ ...asset, digest: null }] }))
       .mockResolvedValueOnce(new Response('hello'));
@@ -47,8 +47,31 @@ describe('GitHub Releases SPI provider', () => {
     const provider = new GitHubReleaseSource(new FetchGitHubClient({}), {});
     await expect(provider.readAsset(read)).resolves.toEqual({ contentBase64: 'aGVsbG8=', size: 5, sha256 });
     expect(fetch.mock.calls[0]?.[0]).toBe('https://api.github.com/repos/Owner/Repo/releases/tags/v1');
-    expect(fetch.mock.calls[1]?.[0]).toBe(publicUrl);
+    expect(fetch.mock.calls[1]?.[0]).toBe(assetApiUrl);
     expect(fetch.mock.calls[1]?.[1]?.headers).not.toHaveProperty('Authorization');
+  });
+
+  it('drops installation credentials before following a signed asset redirect', async () => {
+    const destination = 'https://release-assets.githubusercontent.com/artifact?signature=fixture';
+    const fetch = vi.fn<typeof globalThis.fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: destination } }))
+      .mockResolvedValueOnce(new Response('hello'));
+    vi.stubGlobal('fetch', fetch);
+    const bytes = await new FetchGitHubClient({}).downloadAsset(asset, 5, 'fixture-token');
+    expect(new TextDecoder().decode(bytes)).toBe('hello');
+    expect(fetch.mock.calls[0]?.[1]).toMatchObject({
+      headers: { Authorization: 'Bearer fixture-token' }, redirect: 'manual',
+    });
+    expect(String(fetch.mock.calls[1]?.[0])).toBe(destination);
+    expect(fetch.mock.calls[1]?.[1]?.headers).not.toHaveProperty('Authorization');
+  });
+
+  it('rejects an asset redirect outside GitHub without contacting it', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: 'https://example.com/asset' } }));
+    vi.stubGlobal('fetch', fetch);
+    await expect(new FetchGitHubClient({}).downloadAsset(asset, 5, 'fixture-token')).rejects.toThrow('Invalid GitHub asset redirect');
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 
   it.each([

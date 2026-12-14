@@ -280,17 +280,24 @@ export class FetchGitHubClient implements GitHubClient {
     maxBytes: number,
     token?: string,
   ): Promise<Uint8Array> {
-    const targetUrl = token ? asset.url : asset.browser_download_url;
     const headers: Record<string, string> = {
       Accept: 'application/octet-stream',
       'User-Agent': USER_AGENT,
     };
     if (token) headers['Authorization'] = `Bearer ${token}`;
-    const res = await fetch(targetUrl, {
-      headers,
-      redirect: 'follow',
-      signal: AbortSignal.timeout(30_000),
-    });
+    const signal = AbortSignal.timeout(30_000);
+    let res = await fetch(asset.url, { headers, redirect: 'manual', signal });
+    if (res.status === 302) {
+      const location = res.headers.get('location');
+      if (!location) throw new Error('GitHub asset redirect is missing a destination');
+      const redirect = new URL(location);
+      if (redirect.protocol !== 'https:' || redirect.username || redirect.password ||
+          !(redirect.hostname === 'github.com' || redirect.hostname.endsWith('.githubusercontent.com'))) {
+        throw new Error('Invalid GitHub asset redirect destination');
+      }
+      // Installation tokens are scoped to the API request, including on Workers.
+      res = await fetch(redirect, { headers: { 'User-Agent': USER_AGENT }, redirect: 'manual', signal });
+    }
     if (!res.ok) {
       throw releaseHttpError(`GitHub asset download failed for ${asset.name} (${res.status})`, res);
     }
