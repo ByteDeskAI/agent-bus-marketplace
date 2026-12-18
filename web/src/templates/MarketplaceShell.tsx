@@ -22,7 +22,7 @@ export function MarketplaceShell({
   children,
 }: MarketplaceShellProps): ReactElement {
   const navLinks: SiteNavLink[] = [
-    { label: 'Agent Bus', href: 'https://agent-bus.helms.ai/', external: true },
+    { label: 'Agent Bus', href: 'https://bytedesk.ai/open-source/agent-bus', external: true },
     { label: 'Docs', href: 'https://agent-bus.helms.ai/docs', external: true },
     { label: 'Catalog', href: '/marketplace', active: route.kind === 'catalog' || route.kind === 'extension' },
     { label: 'Contributor Portal', href: '/marketplace/dashboard', active: route.kind === 'dashboard' },
@@ -69,7 +69,7 @@ export function MarketplaceShell({
   return (
     <div className="abm-shell">
       <SiteHeader
-        brandName="Agent Bus Marketplace"
+        brandName="ByteDeskAI · Agent Bus Marketplace"
         brandHref="/marketplace"
         versionTag={meta ? `seq #${meta.index_sequence}` : 'signed index'}
         versionTitle={meta ? `Ed25519 Key ID: ${meta.key_id}` : 'Ed25519-signed extension index'}
